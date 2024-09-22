@@ -1,0 +1,20 @@
+{
+    "name": "hits/php",
+    "description": "A Custom freamwork of PHP",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Hits\\": "freamwork/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Ashish Bairagi"
+        }
+    ],
+    "require-dev": {
+        "symfony/var-dumper": "^7.1"
+    }
+}

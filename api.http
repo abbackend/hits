@@ -1,0 +1,15 @@
+GET http://localhost:7070/test
+Accept: application/json
+
+###
+GET http://localhost:7070/api/test
+Accept: application/json
+
+###
+POST http://localhost:7070/test
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Ashish"
+}
