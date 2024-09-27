@@ -10,7 +10,7 @@ class ExceptionHandler
 {
     public function __construct()
     {
-        set_exception_handler([$this, 'handleExeption']); 
+        set_exception_handler([$this, 'handleExeption']);
         set_error_handler([$this, 'handleError']);
         register_shutdown_function([$this, 'handleShutdown']);
     }

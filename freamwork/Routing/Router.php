@@ -29,7 +29,7 @@ class Router
     {
         $newRoutes = [];
         foreach ($routes as $key => $value) {
-            $key = str_replace($value['method'] .'|', '', $key);
+            $key = str_replace($value['method'] . '|', '', $key);
             $key = "{$value['method']}|/{$prefix}{$key}";
             $newRoutes[$key] = array_merge($value, [
                 'prefix' => $prefix
@@ -39,9 +39,16 @@ class Router
         return $newRoutes;
     }
 
-    private function handleMiddleware(array $middlewares, array &$routes)
+    private function handleMiddleware(array $middlewares, array &$routes): void
     {
-
+        foreach ($routes as $key => $route) {
+            $routes[$key]['middlewares'] = array_merge(
+                $route['middlewares'] ?? [],
+                array_map(function ($middleware) {
+                    return new $middleware;
+                }, $middlewares)
+            );
+        }
     }
 
     public function isRequestExists(Request $request): bool
@@ -52,12 +59,11 @@ class Router
 
     private function getAccessKey(Request $request): string
     {
-        return $request->getMethod() .'|'. $request->getUri();
+        return $request->getMethod() . '|' . $request->getUri();
     }
 
-    public function getControllerAction(Request $request): array
+    public function getRoute(Request $request): array
     {
-        $route = $this->routes[$this->getAccessKey($request)];
-        return [$route['controller'], $route['action']];
+        return $this->routes[$this->getAccessKey($request)];
     }
 }

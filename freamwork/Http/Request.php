@@ -9,10 +9,10 @@ class Request
     private array $content = [];
 
     private function __construct(
-        private array $request, 
-        private array $query, 
-        private array $files, 
-        private array $cookies, 
+        private array $request,
+        private array $query,
+        private array $files,
+        private array $cookies,
         private array $server
     ) {
         $this->bootRequest();
@@ -36,7 +36,7 @@ class Request
         $this->uri = $url['path'] ?? null;
         $content = json_decode(file_get_contents('php://input'), true);
         if (!is_null($content)) {
-            $this->content = $content;    
+            $this->content = $content;
         }
 
         $this->request = array_merge($this->request, $this->content);

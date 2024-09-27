@@ -12,7 +12,7 @@ class Route
         $controller = null;
         $action = $actions;
         if (is_array($actions)) {
-            list($controller, $action) = $actions;    
+            list($controller, $action) = $actions;
         }
 
         static::addRoute('get', $uri, $action, $controller);
@@ -23,7 +23,7 @@ class Route
         $controller = null;
         $action = $actions;
         if (is_array($actions)) {
-            list($controller, $action) = $actions;    
+            list($controller, $action) = $actions;
         }
 
         static::addRoute('post', $uri, $action, $controller);

@@ -5,7 +5,7 @@ use Hits\Handler\ExceptionHandler;
 use Hits\Http\Request;
 
 define('LARAVEL_START', microtime(true));
-define('BASE_DIR', __DIR__.'/../');
+define('BASE_DIR', __DIR__ . '/../');
 
 /*
 |--------------------------------------------------------------------------
@@ -18,7 +18,7 @@ define('BASE_DIR', __DIR__.'/../');
 |
 */
 
-require __DIR__.'/../vendor/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -31,7 +31,7 @@ require __DIR__.'/../vendor/autoload.php';
 |
 */
 
-$app = require_once __DIR__.'/../bootstrap/app.php';
+$app = require_once __DIR__ . '/../bootstrap/app.php';
 
 $app->attach(Request::capture());
 $exceptionHandler = $app->make(ExceptionHandler::class);
