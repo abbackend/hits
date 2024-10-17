@@ -3,7 +3,6 @@
 namespace Hits\Handler;
 
 use ErrorException;
-use Exception;
 use Hits\Http\Response;
 
 class ExceptionHandler

@@ -32,7 +32,7 @@ class Router
             $key = str_replace($value['method'] . '|', '', $key);
             $key = "{$value['method']}|/{$prefix}{$key}";
             $newRoutes[$key] = array_merge($value, [
-                'prefix' => $prefix
+                'prefix' => $prefix . $value['prefix']
             ]);
         }
 
@@ -43,10 +43,10 @@ class Router
     {
         foreach ($routes as $key => $route) {
             $routes[$key]['middlewares'] = array_merge(
-                $route['middlewares'] ?? [],
                 array_map(function ($middleware) {
                     return new $middleware;
-                }, $middlewares)
+                }, $middlewares),
+                $route['middlewares'] ?? []
             );
         }
     }

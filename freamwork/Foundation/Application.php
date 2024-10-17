@@ -2,7 +2,6 @@
 
 namespace Hits\Foundation;
 
-use Hits\Http\Request;
 use LogicException;
 
 class Application
