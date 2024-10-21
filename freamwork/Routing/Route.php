@@ -55,6 +55,28 @@ class Route
         return static::addRoute('post', rtrim(static::$currentPrefix . $uri, '/'), $action, $controller);
     }
 
+    public static function put(string $uri, array|Closure $actions): self
+    {
+        $controller = null;
+        $action = $actions;
+        if (is_array($actions)) {
+            list($controller, $action) = $actions;
+        }
+
+        return static::addRoute('put', rtrim(static::$currentPrefix . $uri, '/'), $action, $controller);
+    }
+
+    public static function delete(string $uri, array|Closure $actions): self
+    {
+        $controller = null;
+        $action = $actions;
+        if (is_array($actions)) {
+            list($controller, $action) = $actions;
+        }
+
+        return static::addRoute('delete', rtrim(static::$currentPrefix . $uri, '/'), $action, $controller);
+    }
+
     public static function addRoute(string $method, string $uri, string|Closure $action, ?string $controller): self
     {
         $self = new self;

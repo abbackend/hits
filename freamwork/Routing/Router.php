@@ -79,7 +79,7 @@ class Router
     {
         list($routes, $wildCardRoutes) = $this->splitRouteWithWildCards();
         $key = $this->getAccessKey($request);
-        $exists = isset($routes[$key]);
+        $exists = in_array($key, $routes);
         if ($exists) return true;
 
         // Wild card check
@@ -102,7 +102,7 @@ class Router
     {
         list($routes, $wildCardRoutes) = $this->splitRouteWithWildCards();
         $key = $this->getAccessKey($request);
-        $exists = isset($routes[$key]);
+        $exists = in_array($key, $routes);
         if ($exists) return $this->routes[$key];
 
         // Wild card check
