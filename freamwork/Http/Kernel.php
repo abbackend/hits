@@ -18,6 +18,7 @@ abstract class Kernel
     protected string|Closure|null $action = null;
     protected Request|null $request = null;
     protected array $middlewares = [];
+    protected array $wildcards = [];
 
     public function __construct(protected Application $application, protected Router $router)
     {
@@ -38,6 +39,7 @@ abstract class Kernel
         $this->controller = $route['controller'];
         $this->action = $route['action'];
         $this->middlewares = $route['middlewares'];
+        $this->wildcards = $route['wildcards'] ?? [];
 
         return $this;
     }
@@ -129,6 +131,11 @@ abstract class Kernel
 
         $params = [];
         foreach ($reflection->getParameters() as $param) {
+            if (in_array($param->getName(), array_keys($this->wildcards))) {
+                $params[] = $this->wildcards[$param->getName()];
+                continue;
+            }
+
             if ($param->isOptional()) {
                 $params[] = $param->getDefaultValue();
                 continue;

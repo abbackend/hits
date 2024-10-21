@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\{HomeController, TestController};
 use App\Http\Middlewares\DummyMiddleware;
 use Hits\Routing\Route;
 
@@ -12,4 +12,6 @@ Route::prefix('test', function () {
         DummyMiddleware::class
     ]);
     Route::post('/', [HomeController::class, 'indexPost']);
+    Route::get('/{id}', [TestController::class, 'show']);
+    Route::get('/{id}/items/{itemId}', [TestController::class, 'showItem']);
 });
